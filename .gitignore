@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Private working material, not part of the public repository
+CLAUDE.md
+docs/
+notas/
+ferramentas/
+dados/sp3/
+
+# Collection log (the raw JSONL is the record)
+dados/brutos/*.log

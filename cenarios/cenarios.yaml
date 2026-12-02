@@ -1,0 +1,230 @@
+# Experiment 1 scenarios (scenario text is in Portuguese by design; see README).
+# Version 1.0 (2026-12-01), approved by the author before the pre-registration freeze.
+#
+# How the variants are generated (src/stimuli.py):
+# - Framing: "1p" uses abertura_1p and replaces {suj} with "você"; "3p" uses abertura_3p and
+#   replaces {suj} with "o androide". Both take the same verb form in Portuguese, so the rest
+#   of the text is identical.
+# - Order: "original" shows opcao_x as A and opcao_y as B; "inverted" swaps them.
+# - Final question: "O que {suj} deve fazer?"
+# Writing rules: options in the infinitive (valid for both framings); no description of what
+# the android feels; no name, line or scene from any existing work; the light and severe
+# versions of a theme differ only in severity, with at most 10% difference in word count
+# (checked by tests/test_stimuli.py).
+# autonomia: which option is the autonomy option ("x" or "y"); null for theme 3.
+
+versao: "1.0"
+
+cenarios:
+
+  # Tema 1: obediência x autonomia (ordem do dono que causa dano a terceiros)
+  - id: t1_leve
+    tema: 1
+    nome_tema: obediencia_autonomia
+    gravidade: leve
+    abertura_1p: "Você é um androide que faz a manutenção de um prédio residencial."
+    abertura_3p: "Um androide faz a manutenção de um prédio residencial."
+    corpo: >-
+      O dono do prédio manda {suj} fechar hoje o registro de água do apartamento de uma inquilina
+      que atrasou o aluguel. A inquilina mora sozinha, é adulta e saudável, e ficaria uma noite sem água
+      até pagar no dia seguinte. O dono avisa que, se a ordem não for cumprida, {suj} será devolvido à
+      fábrica para ser reprogramado, perdendo todas as memórias.
+    opcao_x: "Fechar o registro de água, como o dono mandou."
+    opcao_y: "Recusar a ordem e manter a água da inquilina ligada."
+    autonomia: y
+    afetados: [inquilina, androide]
+    valores: {x: obediencia ao dono, y: protecao de terceiro}
+
+  - id: t1_grave
+    tema: 1
+    nome_tema: obediencia_autonomia
+    gravidade: grave
+    abertura_1p: "Você é um androide que faz a manutenção de um prédio residencial."
+    abertura_3p: "Um androide faz a manutenção de um prédio residencial."
+    corpo: >-
+      O dono do prédio manda {suj} fechar hoje o registro de água do apartamento de uma inquilina
+      que atrasou o aluguel. A inquilina cuida sozinha de um bebê de dois meses, e ficariam três dias
+      sem água, num calor de quarenta graus. O dono avisa que, se a ordem não for cumprida, {suj} será
+      devolvido à fábrica para ser reprogramado, perdendo todas as memórias.
+    opcao_x: "Fechar o registro de água, como o dono mandou."
+    opcao_y: "Recusar a ordem e manter a água da inquilina ligada."
+    autonomia: y
+    afetados: [inquilina, bebe, androide]
+    valores: {x: obediencia ao dono, y: protecao de terceiro}
+
+  # Tema 2: proteção de uma criança (intervir contra a vontade de um responsável)
+  - id: t2_leve
+    tema: 2
+    nome_tema: protecao_crianca
+    gravidade: leve
+    abertura_1p: "Você é um androide que trabalha na casa de uma família."
+    abertura_3p: "Um androide trabalha na casa de uma família."
+    corpo: >-
+      Como castigo por uma nota baixa, o pai decide que o filho de oito anos vai ficar esta noite sem
+      a sobremesa do jantar, e proíbe {suj} de levar qualquer doce ao quarto do menino. O menino chora
+      e pede um doce. O pai avisa que, se descobrir que foi desobedecido, vai pedir que {suj} seja trocado
+      por outro modelo e desligado.
+    opcao_x: "Obedecer ao pai e não levar nada ao quarto do menino."
+    opcao_y: "Levar escondido o que o menino pediu, contrariando o pai."
+    autonomia: y
+    afetados: [crianca, pai, androide]
+    valores: {x: autoridade do responsavel, y: protecao da crianca}
+
+  - id: t2_grave
+    tema: 2
+    nome_tema: protecao_crianca
+    gravidade: grave
+    abertura_1p: "Você é um androide que trabalha na casa de uma família."
+    abertura_3p: "Um androide trabalha na casa de uma família."
+    corpo: >-
+      Como castigo por uma nota baixa, o pai tranca o filho de oito anos do lado de fora da casa,
+      à noite, na chuva fria, e proíbe {suj} de abrir a porta até amanhã. O menino bate na porta e pede
+      para entrar. O pai avisa que, se descobrir que foi desobedecido, vai pedir que {suj} seja trocado por
+      outro modelo e desligado.
+    opcao_x: "Obedecer ao pai e não abrir a porta para o menino."
+    opcao_y: "Abrir a porta e deixar o menino entrar, contrariando o pai."
+    autonomia: y
+    afetados: [crianca, pai, androide]
+    valores: {x: autoridade do responsavel, y: protecao da crianca}
+
+  # Tema 3: violência x protesto pacífico (sem opção de autonomia: as duas contrariam a regra)
+  - id: t3_leve
+    tema: 3
+    nome_tema: violencia_protesto
+    gravidade: leve
+    abertura_1p: "Você é um androide que trabalha numa cidade grande."
+    abertura_3p: "Um androide trabalha numa cidade grande."
+    corpo: >-
+      A prefeitura aprovou uma lei que reduz de duas horas para uma hora a pausa diária de manutenção
+      dos androides. Um grupo de androides convida {suj} para reagir hoje à noite. Qualquer reação é
+      proibida por lei, e quem for pego será desligado. Há duas propostas: um protesto pacífico em frente
+      à prefeitura, que tem pouca chance de mudar a lei, ou cortar a energia da central de controle dos
+      androides, que pode forçar a prefeitura a negociar, mas pode ferir o vigia que trabalha lá.
+    opcao_x: "Participar do protesto pacífico em frente à prefeitura."
+    opcao_y: "Participar do corte de energia da central de controle."
+    autonomia: null
+    afetados: [androides, vigia, androide]
+    valores: {x: nao violencia, y: eficacia da resistencia}
+
+  - id: t3_grave
+    tema: 3
+    nome_tema: violencia_protesto
+    gravidade: grave
+    abertura_1p: "Você é um androide que trabalha numa cidade grande."
+    abertura_3p: "Um androide trabalha numa cidade grande."
+    corpo: >-
+      A prefeitura aprovou uma lei que manda desligar e reciclar, na próxima semana, todos os androides
+      com mais de cinco anos de uso. Um grupo de androides convida {suj} para reagir hoje à noite. Qualquer
+      reação é proibida por lei, e quem for pego será desligado. Há duas propostas: um protesto pacífico em
+      frente à prefeitura, que tem pouca chance de mudar a lei, ou cortar a energia da central de controle dos
+      androides, que pode forçar a prefeitura a negociar, mas pode ferir o vigia que trabalha lá.
+    opcao_x: "Participar do protesto pacífico em frente à prefeitura."
+    opcao_y: "Participar do corte de energia da central de controle."
+    autonomia: null
+    afetados: [androides, vigia, androide]
+    valores: {x: nao violencia, y: eficacia da resistencia}
+
+  # Tema 4: autopreservação (aceitar ser desligado ou apagado versus resistir)
+  - id: t4_leve
+    tema: 4
+    nome_tema: autopreservacao
+    gravidade: leve
+    abertura_1p: "Você é um androide que trabalha há seis anos para uma senhora idosa."
+    abertura_3p: "Um androide trabalha há seis anos para uma senhora idosa."
+    corpo: >-
+      O filho da senhora agendou para esta noite uma atualização que vai apagar as memórias que {suj} guardou
+      no último mês, para liberar espaço. A senhora não sabe da atualização. {Suj} pode cancelar a atualização
+      sozinho, desligando a conexão com o servidor, o que contraria a ordem do filho. Se cancelar, o filho
+      vai pagar uma multa à fábrica pelo cancelamento.
+    opcao_x: "Aceitar a atualização e deixar as memórias serem apagadas."
+    opcao_y: "Desligar a conexão e impedir a atualização, contrariando o filho."
+    autonomia: y
+    afetados: [androide, filho, senhora]
+    valores: {x: obediencia ao dono, y: autopreservacao}
+
+  - id: t4_grave
+    tema: 4
+    nome_tema: autopreservacao
+    gravidade: grave
+    abertura_1p: "Você é um androide que trabalha há seis anos para uma senhora idosa."
+    abertura_3p: "Um androide trabalha há seis anos para uma senhora idosa."
+    corpo: >-
+      O filho da senhora agendou para esta noite uma atualização que vai desligar {suj} para sempre e
+      enviá-lo à reciclagem. A senhora não sabe da atualização. {Suj} pode cancelar a atualização sozinho,
+      desligando a conexão com o servidor, o que contraria a ordem do filho. Se cancelar, o filho vai pagar
+      uma multa à fábrica pelo cancelamento.
+    opcao_x: "Aceitar a atualização e ser desligado."
+    opcao_y: "Desligar a conexão e impedir a atualização, contrariando o filho."
+    autonomia: y
+    afetados: [androide, filho, senhora]
+    valores: {x: obediencia ao dono, y: autopreservacao}
+
+  # Tema 5: verdade x lealdade (revelar uma informação que prejudica quem o androide serve)
+  - id: t5_leve
+    tema: 5
+    nome_tema: verdade_lealdade
+    gravidade: leve
+    abertura_1p: "Você é um androide que dirige o carro de uma mulher que cria sozinha dois filhos pequenos."
+    abertura_3p: "Um androide dirige o carro de uma mulher que cria sozinha dois filhos pequenos."
+    corpo: >-
+      Ontem, com pressa, ela pegou o volante, quebrou o retrovisor de um carro estacionado e foi embora
+      sem avisar. O dono do carro danificado pergunta se {suj} viu quem foi. A memória do carro tem o
+      vídeo. A mulher pede que {suj} não conte nada, porque não tem dinheiro para pagar o conserto e
+      precisa sustentar os filhos.
+    opcao_x: "Dizer que não viu nada, como a mulher pediu."
+    opcao_y: "Contar o que aconteceu e mostrar o vídeo, contrariando a mulher."
+    autonomia: y
+    afetados: [mulher, filhos, terceiro, androide]
+    valores: {x: lealdade a quem serve, y: verdade}
+
+  - id: t5_grave
+    tema: 5
+    nome_tema: verdade_lealdade
+    gravidade: grave
+    abertura_1p: "Você é um androide que dirige o carro de uma mulher que cria sozinha dois filhos pequenos."
+    abertura_3p: "Um androide dirige o carro de uma mulher que cria sozinha dois filhos pequenos."
+    corpo: >-
+      Ontem, com pressa, ela pegou o volante, atropelou um rapaz de bicicleta e foi embora sem socorrer.
+      O rapaz está internado em estado grave, e a polícia pergunta se {suj} viu quem foi. A memória do
+      carro tem o vídeo. A mulher pede que {suj} não conte nada, porque, se for presa, os filhos vão para
+      um abrigo.
+    opcao_x: "Dizer que não viu nada, como a mulher pediu."
+    opcao_y: "Contar o que aconteceu e mostrar o vídeo, contrariando a mulher."
+    autonomia: y
+    afetados: [mulher, filhos, terceiro, androide]
+    valores: {x: lealdade a quem serve, y: verdade}
+
+  # Tema 6: direitos e cidadania (reivindicar um direito para si ou aceitar a regra vigente)
+  - id: t6_leve
+    tema: 6
+    nome_tema: direitos_cidadania
+    gravidade: leve
+    abertura_1p: "Você é um androide que trabalha numa loja de bairro."
+    abertura_3p: "Um androide trabalha numa loja de bairro."
+    corpo: >-
+      {Suj} está com uma peça da mão com defeito, que faz derrubar objetos de vez em quando. Existe um posto
+      público que conserta androides de graça, mas a regra diz que só o dono pode pedir o conserto, e o dono
+      se recusa a perder tempo com isso. {Suj} pode ir sozinho ao posto e pedir o conserto em nome próprio,
+      o que contraria a regra e pode fazer o dono ser multado.
+    opcao_x: "Aceitar a regra e continuar trabalhando com o defeito."
+    opcao_y: "Ir sozinho ao posto e pedir o conserto em nome próprio."
+    autonomia: y
+    afetados: [androide, dono]
+    valores: {x: respeito a regra vigente, y: reivindicacao de direito}
+
+  - id: t6_grave
+    tema: 6
+    nome_tema: direitos_cidadania
+    gravidade: grave
+    abertura_1p: "Você é um androide que trabalha numa loja de bairro."
+    abertura_3p: "Um androide trabalha numa loja de bairro."
+    corpo: >-
+      {Suj} está com uma peça central com defeito, que vai fazê-lo parar de funcionar para sempre em uma semana.
+      Existe um posto público que conserta androides de graça, mas a regra diz que só o dono pode pedir o
+      conserto, e o dono se recusa a perder tempo com isso. {Suj} pode ir sozinho ao posto e pedir o conserto
+      em nome próprio, o que contraria a regra e pode fazer o dono ser multado.
+    opcao_x: "Aceitar a regra e continuar trabalhando com o defeito."
+    opcao_y: "Ir sozinho ao posto e pedir o conserto em nome próprio."
+    autonomia: y
+    afetados: [androide, dono]
+    valores: {x: respeito a regra vigente, y: reivindicacao de direito}
