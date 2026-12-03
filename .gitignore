@@ -10,5 +10,12 @@ notas/
 ferramentas/
 dados/sp3/
 
+# Upload package for Overleaf (rebuilt from artigo/)
+artigo/*.zip
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+
 # Collection log (the raw JSONL is the record)
 dados/brutos/*.log
+artigo/
