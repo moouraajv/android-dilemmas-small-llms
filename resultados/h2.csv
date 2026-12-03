@@ -1,0 +1,4 @@
+model,n_pairs,n_untied,mean_on,mean_off,p,p_holm,significant
+qwen3-0.6b,47,21,0.7978723404255319,0.9574468085106383,0.0010631149171586032,0.0021262298343172063,True
+qwen3-1.7b,8,3,0.8125,1.0,0.25,0.25,False
+qwen3.5-0.8b,0,0,,,,,False
